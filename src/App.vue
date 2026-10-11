@@ -7,7 +7,7 @@
         <div class="nav-left">
           <router-link to="/" class="logo">
             <span class="logo-icon">📚</span>
-            <span class="logo-text">Web Guru</span>
+            <span class="logo-text">Yuk, Belajar</span>
           </router-link>
           
           <ul class="menu">
