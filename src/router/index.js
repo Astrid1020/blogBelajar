@@ -1,27 +1,30 @@
 import { createRouter, createWebHistory } from 'vue-router'
-
-// 1. Import semua halaman (Views)
 import HomeView from '../views/HomeView.vue'
 import AboutView from '../views/AboutView.vue'
 import MateriView from '../views/MateriView.vue'
 import KontakView from '../views/KontakView.vue'
-
-// 2. Import halaman Admin (INI YANG TADI HILANG)
+import BlogView from '../views/BlogView.vue'
+import BlogPostView from '../views/BlogPostView.vue'
 import AdminLogin from '../views/AdminLogin.vue'
 import AdminDashboard from '../views/AdminDashboard.vue'
+import AdminBlog from '../views/AdminBlog.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
-    // Route Utama
     { path: '/', name: 'home', component: HomeView },
     { path: '/about', name: 'about', component: AboutView },
     { path: '/materi', name: 'materi', component: MateriView },
     { path: '/kontak', name: 'kontak', component: KontakView },
     
-    // Route Admin (PASTIKAN BAGIAN INI ADA)
+    // Rute Blog Publik
+    { path: '/blog', name: 'blog', component: BlogView },
+    { path: '/blog/:id', name: 'blog-post', component: BlogPostView },
+    
+    // Rute Admin
     { path: '/admin/login', name: 'admin-login', component: AdminLogin },
     { path: '/admin/dashboard', name: 'admin-dashboard', component: AdminDashboard },
+    { path: '/admin/blog', name: 'admin-blog', component: AdminBlog },
   ],
 })
 

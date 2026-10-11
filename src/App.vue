@@ -1,87 +1,55 @@
 <template>
-  <div id="app" :class="{ 'dark-mode': isDarkMode }">
+  <div id="app">
     
-    <!-- Navbar dengan Efek Scroll -->
+    <!-- Navbar Clean & Elegant -->
     <nav class="navbar" :class="{ 'scrolled': isScrolled }">
       <div class="nav-content">
         <div class="nav-left">
           <router-link to="/" class="logo">
-            <span class="logo-icon">AE</span>
-            <span class="logo-text">Yuk, Belajar!</span>
+            <span class="logo-icon">📚</span>
+            <span class="logo-text">Web Guru</span>
           </router-link>
           
           <ul class="menu">
             <li><router-link to="/">Home</router-link></li>
             <li><router-link to="/about">Tentang</router-link></li>
-            <li><router-link to="/materi">Materi</router-link></li>
+            
+            <!-- Dropdown Menu Materi (Menggunakan <a> tag untuk menghindari bug Vue Router) -->
+            <li class="dropdown">
+              <router-link to="/materi" class="dropdown-trigger">
+                Materi
+                <svg class="dropdown-icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </router-link>
+              <ul class="dropdown-menu">
+                <li>
+                  <a href="#" :class="{ 'dropdown-active': route.query.kategori === 'Dasar-Dasar PPLG' }" @click.prevent="goToMateri('Dasar-Dasar PPLG')">
+                    Dasar-Dasar PPLG
+                  </a>
+                </li>
+                <li>
+                  <a href="#" :class="{ 'dropdown-active': route.query.kategori === 'PBTGM' }" @click.prevent="goToMateri('PBTGM')">
+                    PBTGM
+                  </a>
+                </li>
+                <li>
+                  <a href="#" :class="{ 'dropdown-active': route.query.kategori === 'KIK' }" @click.prevent="goToMateri('KIK')">
+                    KIK
+                  </a>
+                </li>
+                <li class="divider"></li>
+                <li>
+                  <a href="#" :class="{ 'dropdown-active': !route.query.kategori && route.path === '/materi' }" @click.prevent="goToMateri(null)">
+                    Lihat Semua Materi
+                  </a>
+                </li>
+              </ul>
+            </li>
+            <li><router-link to="/blog">Blog</router-link></li>
             <li><router-link to="/kontak">Kontak</router-link></li>
           </ul>
         </div>
-
-        <div class="nav-right">
-          <!-- Tombol Search -->
-          <button @click="openSearch" class="search-trigger" title="Cari (Ctrl+K)">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-          </button>
-
-          <!-- Tombol Dark Mode -->
-          <button @click="toggleDarkMode" class="theme-toggle" :title="isDarkMode ? 'Light Mode' : 'Dark Mode'">
-            <span class="theme-icon">{{ isDarkMode ? '☀️' : '🌙' }}</span>
-          </button>
-          
-          <router-link to="/materi" class="glass-button primary nav-cta">Mulai Belajar</router-link>
-        </div>
       </div>
     </nav>
-
-    <!-- Search Modal Overlay (Spotlight Style) -->
-    <Transition name="fade">
-      <div v-if="isSearchOpen" class="search-overlay" @click.self="closeSearch" @keydown.escape="closeSearch">
-        <div class="search-modal glass-panel">
-          <div class="search-header">
-            <svg class="search-icon-large" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-            <input 
-              ref="searchInput"
-              v-model="searchQuery" 
-              type="text" 
-              placeholder="Cari materi, tutorial, atau topik..." 
-              class="search-input"
-            />
-            <button @click="closeSearch" class="close-btn">Esc</button>
-          </div>
-          
-          <div class="search-body">
-            <p class="search-hint">Tekan <span class="kbd">↑</span> <span class="kbd">↓</span> untuk navigasi, <span class="kbd">↵</span> untuk membuka</p>
-            
-            <!-- Contoh Hasil Pencarian (Bisa dikembangkan nanti dengan data asli) -->
-            <div class="search-results">
-              <div class="result-category">Topik Populer</div>
-              <div class="result-item">
-                <span class="result-icon">💻</span>
-                <div class="result-info">
-                  <span class="result-title">Pemrograman Dasar</span>
-                  <span class="result-desc">Belajar logika dan algoritma</span>
-                </div>
-              </div>
-              <div class="result-item">
-                <span class="result-icon"></span>
-                <div class="result-info">
-                  <span class="result-title">Vue.js untuk Pemula</span>
-                  <span class="result-desc">Framework JavaScript progresif</span>
-                </div>
-              </div>
-              <div class="result-item">
-                <span class="result-icon">🔥</span>
-                <div class="result-info">
-                  <span class="result-title">Firebase & Firestore</span>
-                  <span class="result-desc">Database real-time dari Google</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </Transition>
 
     <!-- Main Content -->
     <main class="main-content">
@@ -102,68 +70,35 @@
 </template>
 
 <script setup>
-import { ref, onMounted, onUnmounted, watch, nextTick } from 'vue'
+import { ref, onMounted, onUnmounted } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 
-const isDarkMode = ref(false)
+const route = useRoute()
+const router = useRouter()
 const isScrolled = ref(false)
-const isSearchOpen = ref(false)
-const searchQuery = ref('')
-const searchInput = ref(null)
 
-// Toggle Dark Mode
-const toggleDarkMode = () => {
-  isDarkMode.value = !isDarkMode.value
-  localStorage.setItem('darkMode', isDarkMode.value)
+// Fungsi untuk navigasi materi tanpa reload halaman
+const goToMateri = (kategori) => {
+  if (kategori) {
+    router.push({ path: '/materi', query: { kategori } })
+  } else {
+    router.push('/materi')
+  }
 }
 
-// Handle Scroll
+// Handle Scroll untuk Navbar
 const handleScroll = () => {
   isScrolled.value = window.scrollY > 50
 }
 
-// Search Functions
-const openSearch = () => {
-  isSearchOpen.value = true
-  // Auto-focus input setelah modal muncul
-  nextTick(() => {
-    searchInput.value?.focus()
-  })
-}
-
-const closeSearch = () => {
-  isSearchOpen.value = false
-  searchQuery.value = ''
-}
-
-// Keyboard Shortcuts (Ctrl+K / Cmd+K dan Esc)
-const handleKeydown = (e) => {
-  if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
-    e.preventDefault()
-    isSearchOpen.value ? closeSearch() : openSearch()
-  }
-}
-
 onMounted(() => {
-  const savedMode = localStorage.getItem('darkMode')
-  if (savedMode !== null) {
-    isDarkMode.value = savedMode === 'true'
-  } else {
-    isDarkMode.value = window.matchMedia('(prefers-color-scheme: dark)').matches
-  }
-  
   window.addEventListener('scroll', handleScroll)
-  window.addEventListener('keydown', handleKeydown)
   handleScroll()
 })
 
 onUnmounted(() => {
   window.removeEventListener('scroll', handleScroll)
-  window.removeEventListener('keydown', handleKeydown)
 })
-
-watch(isDarkMode, (newValue) => {
-  document.documentElement.classList.toggle('dark-mode', newValue)
-}, { immediate: true })
 </script>
 
 <style scoped>
@@ -183,8 +118,7 @@ watch(isDarkMode, (newValue) => {
   background: var(--nav-bg-scrolled);
   backdrop-filter: var(--nav-blur-scrolled);
   -webkit-backdrop-filter: var(--nav-blur-scrolled);
-  box-shadow: 0 4px 24px rgba(255, 127, 50, 0.15);
-  border-bottom-color: var(--accent-color);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
 }
 
 .nav-content {
@@ -200,6 +134,8 @@ watch(isDarkMode, (newValue) => {
   display: flex;
   align-items: center;
   gap: 48px;
+  width: 100%;
+  justify-content: space-between;
 }
 
 .logo {
@@ -210,19 +146,31 @@ watch(isDarkMode, (newValue) => {
   font-weight: 800;
   color: var(--text-primary);
   transition: all 0.3s ease;
+  flex-shrink: 0;
 }
 
-.logo:hover { transform: scale(1.05); }
-.logo-icon { font-size: 1.5rem; }
-.logo-text { letter-spacing: -0.02em; }
+.logo:hover {
+  transform: scale(1.05);
+}
+
+.logo-icon {
+  font-size: 1.5rem;
+}
+
+.logo-text {
+  letter-spacing: -0.02em;
+}
 
 .menu {
   display: flex;
   list-style: none;
   gap: 8px;
+  align-items: center;
 }
 
-.menu a {
+/* Style untuk Menu Utama (Home, Tentang, Kontak) */
+.menu > li > a, 
+.menu > li > .router-link-active {
   color: var(--text-content);
   padding: 8px 16px;
   border-radius: 8px;
@@ -230,19 +178,19 @@ watch(isDarkMode, (newValue) => {
   font-size: 0.95rem;
   transition: all 0.3s ease;
   position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
 }
 
-.menu a:hover {
+.menu > li > a:hover,
+.menu > li > .router-link-active {
   color: var(--accent-color);
   background: var(--accent-soft);
 }
 
-.menu a.router-link-active {
-  color: var(--accent-color);
-  font-weight: 600;
-}
-
-.menu a.router-link-active::after {
+.menu > li > .router-link-active::after {
   content: '';
   position: absolute;
   bottom: 2px;
@@ -254,227 +202,100 @@ watch(isDarkMode, (newValue) => {
   border-radius: 99px;
 }
 
-.nav-right {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+/* DROPDOWN MENU */
+.dropdown {
+  position: relative;
 }
 
-/* SEARCH TRIGGER */
-.search-trigger {
-  background: transparent;
-  border: 1px solid var(--glass-border-subtle);
-  border-radius: 10px;
-  width: 40px;
-  height: 40px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
+.dropdown-trigger {
   color: var(--text-content);
-  transition: all 0.3s ease;
-}
-
-.search-trigger:hover {
-  background: var(--accent-soft);
-  border-color: var(--accent-color);
-  color: var(--accent-color);
-  transform: scale(1.05);
-}
-
-/* THEME TOGGLE */
-.theme-toggle {
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border-subtle);
-  border-radius: 50%;
-  width: 42px;
-  height: 42px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.2rem;
-  cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-  color: var(--text-content);
-}
-
-.theme-toggle:hover {
-  background: var(--accent-soft);
-  border-color: var(--accent-color);
-  transform: rotate(15deg) scale(1.1);
-}
-
-.nav-cta {
-  padding: 10px 24px !important;
-  font-size: 0.9rem !important;
-}
-
-/* SEARCH MODAL (SPOTLIGHT STYLE) */
-.search-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.4);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  z-index: 1000;
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  padding-top: 15vh;
-}
-
-.search-modal {
-  width: 90%;
-  max-width: 600px;
-  background: var(--glass-bg-solid);
-  border-radius: 20px;
-  overflow: hidden;
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
-  border: 1px solid var(--glass-border);
-}
-
-.search-header {
-  display: flex;
-  align-items: center;
-  padding: 20px 24px;
-  border-bottom: 1px solid var(--glass-border-subtle);
-  gap: 16px;
-}
-
-.search-icon-large {
-  color: var(--accent-color);
-  flex-shrink: 0;
-}
-
-.search-input {
-  flex: 1;
-  background: transparent;
-  border: none;
-  font-size: 1.2rem;
-  color: var(--text-content);
-  font-family: inherit;
-}
-
-.search-input:focus {
-  outline: none;
-  box-shadow: none;
-  background: transparent;
-}
-
-.search-input::placeholder {
-  color: var(--text-muted);
-}
-
-.close-btn {
-  background: var(--accent-soft);
-  color: var(--text-secondary);
-  border: 1px solid var(--glass-border-subtle);
-  padding: 4px 10px;
+  padding: 8px 16px;
   border-radius: 8px;
-  font-size: 0.8rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.close-btn:hover {
-  background: var(--accent-color);
-  color: white;
-}
-
-.search-body {
-  padding: 20px 24px;
-  max-height: 60vh;
-  overflow-y: auto;
-}
-
-.search-hint {
-  font-size: 0.85rem;
-  color: var(--text-muted);
-  margin-bottom: 20px;
-  display: flex;
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
-}
-
-.kbd {
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border-subtle);
-  padding: 2px 6px;
-  border-radius: 6px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--text-content);
-}
-
-.result-category {
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  margin-bottom: 12px;
-}
-
-.result-item {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 12px 16px;
-  border-radius: 12px;
+  gap: 6px;
+  text-decoration: none;
   cursor: pointer;
-  transition: all 0.2s ease;
-  margin-bottom: 4px;
 }
 
-.result-item:hover {
+.dropdown-trigger:hover,
+.dropdown-trigger.router-link-active {
+  color: var(--accent-color);
   background: var(--accent-soft);
 }
 
-.result-icon {
-  font-size: 1.5rem;
-  width: 40px;
-  height: 40px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--glass-bg);
-  border-radius: 10px;
-  border: 1px solid var(--glass-border-subtle);
+.dropdown-icon {
+  transition: transform 0.3s ease;
+  margin-top: 2px;
 }
 
-.result-info {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+.dropdown:hover .dropdown-icon {
+  transform: rotate(180deg);
 }
 
-.result-title {
-  font-weight: 600;
-  color: var(--text-content);
-  font-size: 0.95rem;
-}
-
-.result-desc {
-  font-size: 0.85rem;
-  color: var(--text-secondary);
-}
-
-/* TRANSITIONS */
-.fade-enter-active,
-.fade-leave-active {
-  transition: opacity 0.2s ease;
-}
-
-.fade-enter-from,
-.fade-leave-to {
+.dropdown-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%) translateY(10px);
+  background: var(--glass-bg-solid);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1);
+  list-style: none;
+  padding: 8px;
+  min-width: 220px;
   opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  z-index: 200;
 }
 
-/* MAIN CONTENT & FOOTER */
+.dropdown:hover .dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Style untuk link di dalam dropdown */
+.dropdown-menu li a {
+  display: block;
+  width: 100%;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  color: var(--text-content);
+  transition: all 0.2s ease;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.dropdown-menu li a:hover {
+  background: var(--accent-soft);
+  color: var(--accent-color);
+  padding-left: 20px;
+}
+
+/* INI KUNCINYA: Class khusus untuk item yang sedang aktif */
+.dropdown-menu li a.dropdown-active {
+  color: var(--accent-color) !important;
+  font-weight: 600 !important;
+  background: var(--accent-soft) !important;
+  padding-left: 20px !important;
+}
+
+.dropdown-menu .divider {
+  height: 1px;
+  background: var(--glass-border);
+  margin: 6px 0;
+}
+
+/* MAIN CONTENT */
 .main-content {
   flex: 1;
   width: 100%;
@@ -483,6 +304,7 @@ watch(isDarkMode, (newValue) => {
   padding: 40px 24px;
 }
 
+/* FOOTER */
 .footer {
   margin-top: auto;
   padding: 40px 24px;
@@ -492,24 +314,74 @@ watch(isDarkMode, (newValue) => {
   border-top: 1px solid var(--nav-border);
 }
 
-.footer-content { max-width: 1200px; margin: 0 auto; }
-.love-text { font-size: 1rem; color: var(--text-content); margin-bottom: 8px; }
-.love-text strong { color: var(--accent-color); font-weight: 700; }
-.heart { display: inline-block; color: #FF4757; animation: heartbeat 1.5s ease-in-out infinite; }
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.love-text {
+  font-size: 1rem;
+  color: var(--text-content);
+  margin-bottom: 8px;
+}
+
+.love-text strong {
+  color: var(--accent-color);
+  font-weight: 700;
+}
+
+.heart {
+  display: inline-block;
+  color: #FF4757;
+  animation: heartbeat 1.5s ease-in-out infinite;
+}
 
 @keyframes heartbeat {
   0%, 100% { transform: scale(1); }
   50% { transform: scale(1.15); }
 }
 
-.copyright { font-size: 0.85rem; color: var(--text-secondary); opacity: 0.8; }
+.copyright {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  opacity: 0.8;
+}
 
 /* RESPONSIVE */
 @media (max-width: 768px) {
-  .nav-left { flex-direction: column; gap: 16px; width: 100%; }
-  .nav-content { flex-direction: column; gap: 16px; padding: 12px 16px; }
-  .menu { width: 100%; justify-content: center; flex-wrap: wrap; font-size: 0.85rem; }
-  .nav-right { width: 100%; justify-content: center; }
-  .search-overlay { padding-top: 10vh; }
+  .nav-left {
+    flex-direction: column;
+    gap: 16px;
+  }
+  
+  .nav-content {
+    padding: 12px 16px;
+  }
+  
+  .menu {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    font-size: 0.85rem;
+  }
+  
+  .menu > li > a {
+    padding: 6px 12px;
+  }
+  
+  .dropdown-menu {
+    position: static;
+    transform: none;
+    opacity: 1;
+    visibility: visible;
+    box-shadow: none;
+    border: 1px solid var(--glass-border);
+    margin-top: 8px;
+    display: none;
+  }
+  
+  .dropdown.open .dropdown-menu {
+    display: block;
+  }
 }
 </style>
