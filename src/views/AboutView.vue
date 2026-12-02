@@ -4,12 +4,10 @@
     
     <!-- Bagian Intro / Bio -->
     <section class="glass-panel intro-section">
-      <img src="https://ui-avatars.com/api/?name=Guru+Hebat&background=0071e3&color=fff&size=200" alt="Foto Profil" class="about-pic" />
       <div class="bio-text">
-        <h2>Halo, Saya [Nama Kamu] 👋</h2>
         <p>
-          Saya adalah seorang pendidik yang berdedikasi di bidang <strong>[Mata Pelajaran]</strong>. 
-          Dengan pengalaman lebih dari [X] tahun, saya percaya bahwa setiap siswa memiliki potensi unik 
+          Saya adalah seorang pendidik yang berdedikasi di bidang <strong>Rekayasa Perangkat Lunak</strong>. 
+          Dengan pengalaman lebih dari 7 tahun, saya percaya bahwa setiap siswa memiliki potensi unik 
           yang bisa dikembangkan melalui metode pembelajaran yang interaktif, modern, dan menyenangkan.
         </p>
         <p class="motto">
@@ -60,22 +58,22 @@
 import { ref } from 'vue';
 
 const education = ref([
-  { id: 1, gelar: 'S1 Pendidikan [Jurusan]', institusi: 'Universitas [Nama]', tahun: '2015 - 2019' },
-  { id: 2, gelar: 'Sertifikat Pendidik Profesional', institusi: 'Kementerian Pendidikan', tahun: '2020' },
+  { id: 1, gelar: 'S1 Teknik Informatika', institusi: 'Universitas Trunojoyo Madura', tahun: '2012 - 2016' },
+  { id: 2, gelar: 'Sertifikat Pendidik Profesional', institusi: 'Kementerian Pendidikan', tahun: '2025' },
 ]);
 
 const experience = ref([
   { 
     id: 1, 
-    jabatan: 'Guru [Mapel]', 
-    sekolah: 'SMA Negeri 1 [Kota]', 
-    tahun: '2020 - Sekarang',
-    deskripsi: 'Mengajar kelas 10-12, mengembangkan kurikulum merdeka, dan membina ekstrakurikuler IT.'
+    jabatan: 'Guru RPL', 
+    sekolah: 'SMK Negeri Mojoagung', 
+    tahun: '2019 - Sekarang',
+    deskripsi: 'Mengajar kelas 10-12'
   }
 ]);
 
 const skills = ref([
-  'Vue.js', 'Pemrograman Dasar', 'Desain Instruksional', 
+  'Vue.js', 'Pemrograman Dasar', 
   'Kurikulum Merdeka', 'Public Speaking', 'Canva for Education'
 ]);
 </script>

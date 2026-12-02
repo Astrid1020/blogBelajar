@@ -16,27 +16,21 @@
           <span class="icon">📧</span>
           <div>
             <strong>Email</strong>
-            <p>nama.guru@sekolah.sch.id</p>
+            <p>astriddewi41@guru.smk.belajar.id</p>
           </div>
         </div>
-        <div class="info-item">
-          <span class="icon">📱</span>
-          <div>
-            <strong>WhatsApp</strong>
-            <p>+62 812-3456-7890 <span class="badge">Jam Konsultasi: 15-17 WIB</span></p>
-          </div>
-        </div>
+        
         <div class="info-item">
           <span class="icon"></span>
           <div>
             <strong>Ruang Guru</strong>
-            <p>[Nama Sekolah], Jl. Pendidikan No. 1</p>
+            <p>SMK Negeri mojoagung</p>
           </div>
         </div>
 
         <div class="social-links">
-          <a href="#" class="glass-button">LinkedIn</a>
-          <a href="#" class="glass-button">YouTube</a>
+          <a href="https://github.com/Astrid1020" class="glass-button">Github</a>
+          <a href="https://www.instagram.com/astrid_enggar?cnvx=MTJ0eWE2Z3RieDNyOQ%3D%3D&utm_source=qr" class="glass-button">Instagram</a>
         </div>
       </div>
 
@@ -46,12 +40,12 @@
         <form @submit.prevent="handleSubmit" class="contact-form">
           <div class="form-group">
             <label for="name">Nama Lengkap</label>
-            <input type="text" id="name" v-model="form.name" placeholder="Contoh: Budi Santoso" required />
+            <input type="text" id="name" v-model="form.name" placeholder="Contoh: Astrid Enggar" required />
           </div>
           
           <div class="form-group">
             <label for="email">Email</label>
-            <input type="email" id="email" v-model="form.email" placeholder="budi@contoh.com" required />
+            <input type="email" id="email" v-model="form.email" placeholder="astrid@contoh.com" required />
           </div>
 
           <div class="form-group">

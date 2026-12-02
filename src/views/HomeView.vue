@@ -3,12 +3,11 @@
     <!-- Hero Section Blog -->
     <header class="blog-hero glass-panel">
       <div class="hero-content">
-        <span class="hero-tag">Ruang Belajar & Berbagi</span>
-        <h1 class="hero-title">Halo, Saya Astrid Enggar 👋</h1>
+        <span class="hero-tag">Ruang Belajar</span>
+        <h1 class="hero-title">Halo, Saya Astrid Enggar</h1>
         <p class="hero-desc">
           Selamat datang di blog pribadi saya. Di sini saya berbagi materi ajar, 
-          tutorial coding, dan pengalaman seputar dunia pendidikan dan teknologi. 
-          Selamat membaca!
+          mulai kelas X sampai kelas XII RPL. Silahkan baca, semoga bermanfaat!
         </p>
         <div class="hero-stats">
           <div class="stat">
